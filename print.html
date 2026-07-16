@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Воронов Дмитрий – Системный аналитик</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root{
+    --red:#ef3124;--red-soft:#fdecea;--ink:#161616;--muted:#6b6b6b;
+    --line:#e6e6e6;--green:#1f9d55;--gold:#c8902a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#ececed;color:var(--ink);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5}
+  .toolbar{max-width:820px;margin:18px auto 0;display:flex;justify-content:space-between;align-items:center;
+    gap:10px;padding:0 12px}
+  .toolbar button{background:var(--red);color:#fff;border:none;border-radius:8px;
+    padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer}
+  .toolbar .back{color:#6b6b6b;text-decoration:none;font-size:12.5px;font-weight:600}
+  .toolbar .back:hover{color:var(--red)}
+  .page{max-width:820px;margin:14px auto 40px;background:#fff;border-radius:10px;
+    overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.12)}
+
+  /* header */
+  .head{display:flex;gap:22px;align-items:center;background:var(--ink);color:#fff;padding:26px 34px}
+  .photo{width:96px;height:96px;border-radius:12px;object-fit:cover;object-position:center top;flex:none;
+    border:2px solid rgba(255,255,255,.15)}
+  .head .name{font-family:'Unbounded',sans-serif;font-weight:800;font-size:27px;line-height:1.05;letter-spacing:-.5px}
+  .head .role{color:var(--red);font-weight:800;font-size:15px;margin-top:8px}
+  .head .role b{color:#fff;font-weight:800}
+  .head .meta{color:#bdbdbd;font-size:12.5px;margin-top:8px;line-height:1.6}
+  .head .meta b{color:#fff}
+
+  .body{padding:26px 34px 30px}
+  .summary{background:var(--red-soft);border-left:3px solid var(--red);
+    border-radius:0 8px 8px 0;padding:14px 18px;font-size:13px;line-height:1.6}
+  .summary p{margin:0 0 6px}
+  .summary p:last-child{margin-bottom:0}
+
+  h2.sec{font-family:'Unbounded',sans-serif;font-weight:800;font-size:13px;
+    text-transform:uppercase;letter-spacing:.6px;color:var(--ink);
+    margin:19px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+  .sec-note{color:var(--muted);font-size:11.5px;margin:-6px 0 12px;font-style:italic}
+
+  /* projects */
+  .proj{margin-bottom:9px;page-break-inside:avoid}
+  .proj .pt{font-weight:800;font-size:13.5px}
+  .proj .pu{display:block;color:var(--red);font-size:11px;font-weight:700;margin:2px 0 3px;word-break:break-all}
+  .proj .pd{font-size:12.5px;line-height:1.5;color:#2a2a2a}
+  .proj .pd b{color:var(--ink)}
+
+  .job{margin-bottom:11px;page-break-inside:avoid}
+  .job .top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+  .job .ttl{font-weight:800;font-size:14px}
+  .job .ttl .co{color:var(--red)}
+  .job .date{color:var(--muted);font-size:11.5px;font-weight:600;white-space:nowrap;flex:none}
+  .job .sub{color:var(--muted);font-size:11.5px;font-style:italic;margin-top:1px}
+  .job ul{margin:7px 0 0;padding-left:18px}
+  .job li{margin-bottom:3px}
+  .job li b{color:var(--ink)}
+  .tag{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:800;
+    border-radius:5px;padding:2px 7px;margin-left:6px;vertical-align:middle;text-transform:uppercase;letter-spacing:.3px}
+  .tag.dark{background:#444}
+
+  /* learning */
+  .learn{margin-bottom:9px;page-break-inside:avoid}
+  .learn .lk{color:var(--red);font-weight:800;font-size:12.5px;display:block;margin-bottom:3px}
+  .learn .ld{font-size:12.5px;line-height:1.55}
+
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+  .skills .row{font-size:12.5px;line-height:1.55}
+  .skills .k{color:var(--red);font-weight:800;display:block;margin-bottom:2px}
+  .chips{margin-top:2px}
+  .chip{display:inline-block;background:#f3f3f4;border:1px solid var(--line);border-radius:6px;
+    padding:2px 8px;margin:0 4px 4px 0;font-size:11.5px;font-weight:600}
+  .chip.code{font-family:Consolas,Menlo,monospace;font-size:11px;background:#fff5f4;border-color:#f6cfcb}
+
+  .edu{font-size:13px}
+  .edu b{font-weight:800}
+
+  .foot{background:var(--ink);color:#bdbdbd;font-size:11px;text-align:center;padding:12px 20px}
+  .foot b{color:#fff}
+
+  @media print{
+    @page{size:A4;margin:11mm}
+    body{background:#fff}
+    .toolbar{display:none}
+    .page{box-shadow:none;margin:0;max-width:none;border-radius:0}
+    .head,.foot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .summary,.tag,.chip,.job .ttl .co,.skills .k,.head .role,.proj .pu,.learn .lk{
+      -webkit-print-color-adjust:exact;print-color-adjust:exact}
+    h2.sec{page-break-after:avoid}
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="back" href="index.html">← Анимированная версия</a>
+    <button onclick="window.print()">🖨 Печать / Сохранить в PDF</button>
+  </div>
+
+  <div class="page">
+    <!-- HEADER -->
+    <div class="head">
+      <img class="photo" src="photo.jpg" alt="Воронов Дмитрий">
+      <div>
+        <div class="name">Воронов Дмитрий<br>Александрович</div>
+        <div class="role"><b>Системный аналитик</b> · вход в профессию</div>
+        <div class="meta">
+          23 года · Ревда (Свердловская область) · офис / гибрид / удалённо<br>
+          <b>+7 (922) 116-70-38</b> &nbsp;·&nbsp; dima-voronov82@mail.ru &nbsp;·&nbsp; Telegram @dmtrvrnv
+        </div>
+      </div>
+    </div>
+
+    <div class="body">
+      <!-- SUMMARY -->
+      <div class="summary">
+        <p>Менеджер Альфа-Банка в ДО Ревда, перехожу в системный анализ. Осваиваю профессию
+          и веду по ходу <b>открытый конспект</b>: требования и стейкхолдеры, критерии приёмки
+          в формате Дано / Когда / Тогда, нотации BPMN и UML, SQL.</p>
+        <p>В Альфе <b>без задачи и бюджета</b> собрал для клиентов и коллег калькуляторы вклада,
+          кредита и премии менеджера: поговорил с теми, кто ими пользуется, описал задачу, довёл
+          до работающего инструмента. <b>Все выложены онлайн и открываются по ссылке</b>
+          с телефона или компьютера.</p>
+        <p>Код пишу в связке с <b>Claude Code</b> – это мой основной рабочий инструмент. Разбираю
+          и правлю то, что получается, читаю чужой код. Классическим разработчиком себя не называю:
+          сильная сторона в связке <b>«понимаю клиента изнутри + умею описать задачу + довожу
+          до работающего результата»</b>.</p>
+      </div>
+
+      <!-- PROJECTS -->
+      <h2 class="sec">Проекты</h2>
+      <div class="sec-note">Всё сделано по своей инициативе, вне рабочих задач. Выложено онлайн
+        и открывается по ссылке, код открыт на GitHub (аккаунт dmtrvrnv).</div>
+
+      <div class="proj">
+        <div class="pt">Путь в системные аналитики – открытый конспект профессии</div>
+        <span class="pu">dmtrvrnv.github.io/systems-analyst-handbook/</span>
+        <div class="pd">Веду по мере обучения. Требования (актор, стейкхолдеры, функциональные
+          и нефункциональные), критерии приёмки Дано / Когда / Тогда, BPMN и UML (use case,
+          sequence), SQL. Каждый термин расшифрован в тексте. Схемы на Mermaid, чистый HTML и CSS.</div>
+      </div>
+
+      <div class="proj">
+        <div class="pt">Калькулятор премии менеджера</div>
+        <span class="pu">dmtrvrnv.github.io/alfa-premia/ &nbsp;·&nbsp; dmtrvrnv.github.io/alfa-premia-pro/</span>
+        <div class="pd">Процент выполнения плана по 6 показателям с весами (карты 25%, остальные
+          по 15%), поле базы премии, расчёт итоговой суммы. Вторая версия – с премиум-дизайном.</div>
+      </div>
+
+      <div class="proj">
+        <div class="pt">Анализ для Digital – презентация и калькулятор вкладов</div>
+        <span class="pu">dmtrvrnv.github.io/alfa-digital/</span>
+        <div class="pd">Разбор для руководства + инструмент <b>/finansovaya-obuchalka.html</b>:
+          реальная доходность с учётом инфляции, перекладывание вкладов за 2 года, прогноз
+          по ключевой ставке ЦБ, подбор продукта (ПДС, НСЖ, Альфа-Инвестиции).</div>
+      </div>
+
+      <div class="proj">
+        <div class="pt">Кредит и инфляция – интерактивная объяснялка</div>
+        <span class="pu">dmtrvrnv.github.io/alfa-credit-inflation/</span>
+        <div class="pd">Как инфляция влияет на реальную стоимость кредита: аннуитет, реальная
+          ставка по формуле Фишера. Показываю и оговорки, а не только выгодную сторону.</div>
+      </div>
+
+      <div class="proj">
+        <div class="pt">Telegram Mini Apps</div>
+        <span class="pu">dmtrvrnv.github.io/mini-apps/</span>
+        <div class="pd">Мини-приложения внутри Telegram (проверка доступа, колесо решений).
+          Сделал <b>общий дизайн-кит и шаблон с README</b>, чтобы новое приложение собиралось
+          копированием папки.</div>
+      </div>
+
+      <div class="proj">
+        <div class="pt">kwork-poster – автоматизация публикации на kwork.ru</div>
+        <span class="pu">github.com/dmtrvrnv/kwork-poster (код)</span>
+        <div class="pd">Скрипт на Python: заполняет форму из JSON, грузит картинки, проверяет
+          негласные правила площадки перед отправкой. Запускается локально, живой ссылки нет.</div>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <h2 class="sec">Опыт работы</h2>
+
+      <div class="job">
+        <div class="top">
+          <div class="ttl">Универсальный менеджер · <span class="co">Альфа-Банк</span><span class="tag">текущее</span></div>
+          <div class="date">Фев 2026 – н.в.</div>
+        </div>
+        <div class="sub">ДО Ревда · финансовый сектор</div>
+        <ul>
+          <li>Работа с входящим потоком клиентов и поиск на холодной базе.</li>
+          <li>Понял, что объяснять вклад и кредит на словах долго и клиент всё равно уходит
+            считать сам. Собрал интерактивные калькуляторы (HTML/JS, выложены онлайн):
+            реальная доходность с учётом инфляции, прогноз ставки ЦБ, подбор продукта.</li>
+          <li>Собрал калькулятор премии для менеджеров.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top">
+          <div class="ttl">AI-автоматизация · <span class="co">Собственный проект</span></div>
+          <div class="date">Фев 2026 – н.в.</div>
+        </div>
+        <ul>
+          <li>Построил end-to-end систему генерации документов по шаблонам: оркестрация ИИ,
+            промпт-инжиниринг, автоматическая сборка готовых файлов, контроль качества текста.</li>
+          <li>Стек: <b>Python, PowerShell, Git</b>, pandoc (Markdown → DOCX), автоматизация Word
+            и Excel через COM, патчинг DOCX-XML, шаблонизация под требования заказчика (ГОСТ).</li>
+          <li><b>Результат: 20+ выполненных заказов</b>, повторные обращения, процесс от задания
+            до готового документа идёт без ручной сборки.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top">
+          <div class="ttl">Основатель, детейлинг-студия · <span class="co">ИП Воронов Д. А.</span><span class="tag dark">свой бизнес</span></div>
+          <div class="date">Июн 2025 – Янв 2026</div>
+        </div>
+        <ul>
+          <li>Написал и защитил бизнес-план перед комиссией из 8 человек (соцзащита и фонд
+            предпринимательства). Получил социальный контракт на <b>375 000 ₽</b>.</li>
+          <li>Запустил студию с нуля: аренда помещения, закупка, набор людей, работа площадки
+            силами троих.</li>
+          <li>В сезон – <b>3–4 клиента в день, выручка до 200 000 ₽ в месяц</b>
+            (город с населением 60 000).</li>
+          <li>Закрыл в январе 2026: не заложил в финмодель падение спроса в несезон, запаса
+            на зиму не хватило. Студию передал знакомому, она работает до сих пор.</li>
+          <li><b>Что забрал:</b> юнит-экономика и сезонность, проверка допущений в расчётах,
+            переговоры с арендодателем и поставщиками, защита своих цифр перед комиссией.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top">
+          <div class="ttl">Менеджер оптовых продаж · <span class="co">Свердловская снабжающая компания</span></div>
+          <div class="date">Мар 2025 – Июл 2025</div>
+        </div>
+        <ul>
+          <li>Развитие продаж интернет-магазина с нуля.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top">
+          <div class="ttl">Специалист по развитию бизнеса (B2B) · <span class="co">Т-Банк</span></div>
+          <div class="date">Сен 2024 – Фев 2025</div>
+        </div>
+        <ul>
+          <li>Прошёл конкурсный отбор и обучение, по результатам вошёл в <b>топ-5%</b> группы.</li>
+          <li>B2B-продажи кредитных продуктов, работа с горячей базой.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top">
+          <div class="ttl">Менеджер по оптовым продажам · <span class="co">Сима-ленд</span></div>
+          <div class="date">Окт 2023 – Сен 2024</div>
+        </div>
+        <ul>
+          <li>Вырос со специалиста до менеджера <b>за 3 месяца</b>.</li>
+          <li>Через полгода после старта отправили в командировку в Крым за новыми клиентами.
+            Подписал договор с <b>ТЭС – крупной сетью автозаправок Крыма</b>, договор вышел
+            на многомиллионные закупки.</li>
+          <li>Увеличил продажи на закреплённой территории. Инструменты: Excel, 1С.
+            Курсы по техникам продаж и переговоров (ТАДИ, DISC).</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top">
+          <div class="ttl">Старший продавец · <span class="co">М.Видео-Эльдорадо</span></div>
+          <div class="date">Окт 2022 – Окт 2023</div>
+        </div>
+        <ul>
+          <li>Руководил группой консультантов, частично выполнял обязанности менеджера: открытие
+            и закрытие магазина, кассы, инкассация. Награждён грамотой за инициативу.</li>
+        </ul>
+      </div>
+
+      <!-- LEARNING -->
+      <h2 class="sec">Чему учусь сейчас</h2>
+
+      <div class="learn">
+        <span class="lk">SQL – по своему конспекту, с практикой на учебной базе</span>
+        <div class="chips">
+          <span class="chip code">SELECT</span><span class="chip code">WHERE</span>
+          <span class="chip code">ORDER BY</span><span class="chip code">JOIN</span>
+          <span class="chip code">LEFT JOIN</span><span class="chip code">NULL</span>
+          <span class="chip code">GROUP BY</span><span class="chip code">COUNT</span>
+          <span class="chip code">SUM</span><span class="chip code">AVG</span>
+          <span class="chip code">AS</span><span class="chip code">JOIN + GROUP BY</span>
+        </div>
+        <div class="ld">Собрал себе песочницу на Python (sqlite3 + pandas) с базой «клиенты
+          и вклады» и гоняю запросы на ней.</div>
+      </div>
+
+      <div class="learn">
+        <span class="lk">Системный анализ</span>
+        <div class="ld">Требования и стейкхолдеры, проверяемость требований, критерии приёмки,
+          BPMN и UML. Дальше по плану: API и интеграции, архитектура, документация и ТЗ.</div>
+      </div>
+
+      <div class="learn">
+        <span class="lk">Python</span>
+        <div class="ld">Пишу простые скрипты, читаю и правлю код.</div>
+      </div>
+
+      <!-- SKILLS -->
+      <h2 class="sec">Навыки</h2>
+      <div class="skills">
+        <div class="row">
+          <span class="k">Аналитика</span>
+          сбор требований от клиента · критерии приёмки (Дано / Когда / Тогда) ·
+          BPMN, UML (use case, sequence) · SQL (основы, см. выше) · юнит-экономика
+          и финмодель · проверка допущений в расчётах
+        </div>
+        <div class="row">
+          <span class="k">ИИ и автоматизация</span>
+          <div class="chips">
+            <span class="chip">Claude Code</span><span class="chip">Промпт-инжиниринг</span>
+            <span class="chip">Автоматизация процессов</span><span class="chip">Генерация документов</span>
+            <span class="chip">Telegram Mini Apps</span>
+          </div>
+        </div>
+        <div class="row">
+          <span class="k">Технологии</span>
+          <div class="chips">
+            <span class="chip">Python (простые скрипты)</span><span class="chip">Git / GitHub Pages</span>
+            <span class="chip">PowerShell</span><span class="chip">pandoc</span>
+            <span class="chip">HTML / CSS / JS</span><span class="chip">Excel / 1С</span>
+          </div>
+        </div>
+        <div class="row">
+          <span class="k">Из банка и бизнеса</span>
+          клиентский опыт розницы изнутри · продукты (вклады, кредиты, ПДС, НСЖ, инвестиции) ·
+          умею объяснить сложное простыми словами · публичная защита идей перед руководством
+          и комиссией
+        </div>
+        <div class="row">
+          <span class="k">Soft skills</span>
+          довожу до работающего результата без чужой задачи и бюджета · документирую то,
+          что делаю · признаю и разбираю свои ошибки
+        </div>
+        <div class="row">
+          <span class="k">Языки</span>
+          русский – родной · английский – B1, в активном развитии
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <h2 class="sec">Образование</h2>
+      <div class="edu">
+        <b>Уральский федеральный университет им. Б.Н. Ельцина</b> – Торговое дело
+        (Маркетинг и логистика в коммерции), неоконченное высшее.
+      </div>
+    </div>
+
+    <div class="foot">
+      Воронов Дмитрий Александрович · цель – переход в <b>системный анализ</b> ·
+      готов показать любой из проектов вживую
+    </div>
+  </div>
+</body>
+</html>
