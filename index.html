@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Воронов Дмитрий · Резюме · Системный аналитик</title>
-<meta name="description" content="Резюме Воронова Дмитрия: системный аналитик, вход в профессию. Открытый конспект профессии, калькуляторы для Альфа-Банка, автоматизация на Claude Code.">
+<title>Воронов Дмитрий · Резюме · Фулстек-разработчик</title>
+<meta name="description" content="Резюме Воронова Дмитрия: фулстек-разработчик, junior. Калькуляторы на HTML/CSS/JS, отчёт на Google Apps Script, Telegram Mini Apps, автоматизация на Python – всё открывается по ссылке.">
 <link rel="icon" type="image/webp" href="i.webp">
 <link rel="stylesheet" href="fonts.css">
 <style>
@@ -60,6 +60,10 @@
   .alfamark{width:36px;height:36px;border-radius:9px;overflow:hidden;flex:0 0 auto;background:#fff;
     box-shadow:0 4px 16px rgba(255,59,48,.4)}
   .alfamark svg{width:100%;height:100%;display:block}
+  .mono{display:flex;align-items:center;justify-content:center;color:var(--red);
+    font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.5px}
+  .alfamark.mono{font-size:15px}
+  .alfahero.mono{font-size:34px}
   .alfa .wm{font-weight:800;font-size:17px;letter-spacing:.2px;white-space:nowrap}
 
   /* закреплённая шапка */
@@ -208,9 +212,6 @@
 <body>
 <!-- SVG-знак Альфа -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="alogo" viewBox="-12 -10 130 178">
-    <path fill="#ef3124" fill-rule="evenodd" d="M51 3L44 5L38 12L6 106L26 106L33 85L72 85L79 106L100 106L69 11L61 4L52 3ZM4 134L3 155L103 154L103 134L5 134ZM52 27L54 27L66 65L66 67L39 67L52 28Z"/>
-  </symbol>
 </svg>
 
 <div id="loader"><div class="ldlogo">
@@ -225,7 +226,7 @@
 <div id="grain"></div>
 <div id="progress"></div>
 <div id="brandbar">
-  <span class="alfa"><span class="alfamark"><svg role="img" aria-label="Альфа"><use href="#alogo"/></svg></span><span class="wm">Воронов Дмитрий</span></span>
+  <span class="alfa"><span class="alfamark mono">ДВ</span><span class="wm">Воронов Дмитрий</span></span>
   <a class="dlmini" href="print.html" target="_blank">Версия для печати</a>
 </div>
 <nav id="dots"></nav>
@@ -234,18 +235,18 @@
 <section class="full" id="hero" data-dot="Я">
   <div class="glow red" style="width:500px;height:500px;top:-120px;left:-120px"></div>
   <div class="glow gold" style="width:420px;height:420px;bottom:-100px;right:-80px"></div>
-  <div class="watermark" style="top:-80px;right:-40px">А</div>
+  <div class="watermark" style="top:-80px;right:-40px">ДВ</div>
   <div class="wrap">
     <div class="herotop">
       <img class="photo reveal in" id="photo" src="photo.jpg" alt="Воронов Дмитрий">
       <div class="herologo">
-        <div class="alfahero"><svg role="img" aria-label="Альфа-Банк"><use href="#alogo"/></svg></div>
-        <span class="wm">Альфа-Банк · Digital</span>
+        <div class="alfahero mono">ДВ</div>
+        <span class="wm">Фулстек · junior</span>
       </div>
     </div>
     <div class="kicker reveal d1">Воронов Дмитрий Александрович</div>
-    <h1 class="reveal d1">Системный аналитик<br><span class="grad">вход в профессию</span></h1>
-    <p class="lead reveal d2" style="margin-top:18px">Менеджер Альфа-Банка в ДО Ревда, перехожу в системный анализ. Веду открытый конспект профессии, собрал для банка калькуляторы вклада, кредита и премии – всё выложено онлайн и открывается по ссылке. Полистайте – вот кто я.</p>
+    <h1 class="reveal d1">Фулстек-разработчик<br><span class="grad">junior, ищу первую работу в коде</span></h1>
+    <p class="lead reveal d2" style="margin-top:18px">Работал в банковской рознице, в сентябре 2026 ушёл, чтобы заниматься разработкой. Калькуляторы на HTML/CSS/JS, отчёт на Google Apps Script, мини-приложения в Telegram, скрипты на Python – каждый проект я довёл сам от задачи до задеплоенной страницы. Полистайте – всё открывается по ссылке.</p>
     <div class="contacts reveal d3">
       <a href="tel:+79221167038"><b>+7 (922) 116-70-38</b></a>
       <a href="mailto:dima-voronov82@mail.ru">dima-voronov82@mail.ru</a>
@@ -263,7 +264,7 @@
     <h2 class="reveal d1">Что за мной <span class="grad">стоит</span></h2>
     <div class="grid4" style="margin-top:40px">
       <div class="card reveal d1">
-        <div class="stat red"><span data-count="7">0</span></div>
+        <div class="stat red"><span data-count="8">0</span></div>
         <div class="stat-lbl">проектов выложил в открытый доступ – каждый открывается по ссылке прямо сейчас</div>
       </div>
       <div class="card reveal d2">
@@ -276,7 +277,7 @@
       </div>
       <div class="card reveal d4">
         <div class="stat blue"><span data-count="20" data-suffix="+">0</span></div>
-        <div class="stat-lbl">заказов прошло через мою систему автоматизации на Claude Code</div>
+        <div class="stat-lbl">заказов прошло через мою систему автоматизации документов на Python</div>
       </div>
     </div>
   </div>
@@ -292,34 +293,40 @@
     <div class="grid3" style="margin-top:38px">
 
       <a class="card pcard reveal d1" href="https://dmtrvrnv.github.io/systems-analyst-handbook/" target="_blank" rel="noopener">
-        <div class="ptop"><span class="pic">📘</span><span class="pname">Путь в системные аналитики</span></div>
-        <div class="pdesc">Открытый конспект профессии, который я веду по мере обучения. Требования и стейкхолдеры, критерии приёмки Дано / Когда / Тогда, BPMN и UML, SQL. Каждый термин расшифрован в тексте.</div>
+        <div class="ptop"><span class="pic">📘</span><span class="pname">Сайт-конспект на шесть модулей</span></div>
+        <div class="pdesc">Чистый HTML и CSS без фреймворков, схемы на Mermaid, деплой на GitHub Pages. Внутри – профессия аналитика: требования, критерии приёмки, BPMN и UML, SQL. Веду по мере учёбы.</div>
         <span class="plink"><span class="livedot"></span>systems-analyst-handbook<span class="arr">→</span></span>
       </a>
 
       <a class="card pcard reveal d2" href="https://dmtrvrnv.github.io/alfa-premia/" target="_blank" rel="noopener">
         <div class="ptop"><span class="pic">🎯</span><span class="pname">Калькулятор премии менеджера</span></div>
-        <div class="pdesc">Процент выполнения плана по 6 показателям с весами, поле базы премии, расчёт итоговой суммы. Есть вторая версия с премиум-дизайном.</div>
+        <div class="pdesc">JS-расчёт по шести показателям с весами, база премии, итоговая сумма. Вторая версия – тёмный интерфейс и анимации.</div>
         <span class="plink"><span class="livedot"></span>alfa-premia<span class="arr">→</span></span>
       </a>
 
       <a class="card pcard reveal d3" href="https://dmtrvrnv.github.io/alfa-digital/" target="_blank" rel="noopener">
-        <div class="ptop"><span class="pic">📊</span><span class="pname">Анализ для Digital</span></div>
-        <div class="pdesc">Разбор для руководства и калькулятор вкладов: реальная доходность с учётом инфляции, перекладывание вкладов за 2 года, прогноз по ставке ЦБ, подбор продукта.</div>
+        <div class="ptop"><span class="pic">📊</span><span class="pname">Калькулятор вклада с инфляцией</span></div>
+        <div class="pdesc">JavaScript без фреймворков: реальная доходность по формуле Фишера, сравнение стратегий перекладывания вклада за 2 года, прогноз по ключевой ставке, графики на canvas.</div>
         <span class="plink"><span class="livedot"></span>alfa-digital<span class="arr">→</span></span>
       </a>
 
       <a class="card pcard reveal d1" href="https://dmtrvrnv.github.io/alfa-credit-inflation/" target="_blank" rel="noopener">
         <div class="ptop"><span class="pic">📉</span><span class="pname">Кредит и инфляция</span></div>
-        <div class="pdesc">Как инфляция влияет на реальную стоимость кредита: аннуитет, реальная ставка по формуле Фишера. Показываю и оговорки, а не только выгодную сторону.</div>
+        <div class="pdesc">Аннуитетный платёж, реальная стоимость кредита, реальная ставка по Фишеру, интерактивные графики. Показываю и оговорки, а не только выгодную сторону.</div>
         <span class="plink"><span class="livedot"></span>alfa-credit-inflation<span class="arr">→</span></span>
       </a>
 
       <a class="card pcard reveal d2" href="https://dmtrvrnv.github.io/mini-apps/" target="_blank" rel="noopener">
         <div class="ptop"><span class="pic">🧰</span><span class="pname">Telegram Mini Apps</span></div>
-        <div class="pdesc">Мини-приложения внутри Telegram. Сделал общий дизайн-кит и шаблон с README, чтобы новое приложение собиралось копированием папки.</div>
+        <div class="pdesc">Мини-приложения внутри Telegram: общий дизайн-кит на CSS и шаблон папки с README, чтобы новое приложение собиралось копированием. Подхватывает тему клиента, работает с хаптикой.</div>
         <span class="plink"><span class="livedot"></span>mini-apps<span class="arr">→</span></span>
       </a>
+
+      <div class="card pcard reveal d1">
+        <div class="ptop"><span class="pic">📗</span><span class="pname">Кросс-отчёт на Google Apps Script</span></div>
+        <div class="pdesc">Скрипт строит таблицу с нуля: 20 столбцов, чекбоксы, объединённые шапки. Триггер onEdit ставит дату новой строки, условное форматирование подсвечивает начало дня и продажи, четыре листа сводки считаются формулами. Новый продукт добавляется одной строкой в конфиге. Пользуется команда из трёх менеджеров.</div>
+        <span class="plink">код закрыт: привязан к рабочей таблице</span>
+      </div>
 
       <a class="card pcard reveal d3" href="https://github.com/dmtrvrnv/kwork-poster" target="_blank" rel="noopener">
         <div class="ptop"><span class="pic">⚙️</span><span class="pname">kwork-poster</span></div>
@@ -340,17 +347,17 @@
     <div class="tl">
 
       <div class="job reveal d1">
-        <div class="jh"><div class="jt">Универсальный менеджер · <span class="co">Альфа-Банк</span><span class="badge">сейчас</span></div><div class="jd">фев 2026 – н.в.</div></div>
+        <div class="jh"><div class="jt">Универсальный менеджер · <span class="co">Альфа-Банк</span></div><div class="jd">фев 2026 – сен 2026</div></div>
         <div class="jsub">ДО Ревда · финансовый сектор</div>
         <ul>
-          <li>Работа с входящим потоком клиентов и поиск на холодной базе.</li>
-          <li>Понял, что объяснять вклад и кредит на словах долго и клиент всё равно уходит считать сам. Собрал интерактивные калькуляторы: реальная доходность с учётом инфляции, прогноз ставки ЦБ, подбор продукта.</li>
-          <li>Собрал калькулятор премии для менеджеров.</li>
+          <li><b>Без задачи и бюджета</b> собрал калькуляторы вклада, кредита и премии (HTML / CSS / JavaScript), выложил на GitHub Pages и открывал клиентам с телефона прямо за стойкой.</li>
+          <li>Переписал кросс-отчёт отделения в Google Sheets: <b>Apps Script</b>, чекбоксы вместо текстовых полей, автоматическая дата, сводки по каждому менеджеру. Мёртвые графы, которые никто не заполнял, убрал. Пользуется команда из трёх человек.</li>
+          <li>Работа с входящим потоком и поиск клиентов на холодной базе. Научился объяснять сложное человеку, который торопится, – это же правило применяю к интерфейсам.</li>
         </ul>
       </div>
 
       <div class="job reveal d1">
-        <div class="jh"><div class="jt">AI-автоматизация · <span class="co">Собственный проект</span></div><div class="jd">фев 2026 – н.в.</div></div>
+        <div class="jh"><div class="jt">Автоматизация подготовки документов · <span class="co">Собственный проект</span><span class="badge">сейчас</span></div><div class="jd">фев 2026 – н.в.</div></div>
         <ul>
           <li>Построил end-to-end систему генерации документов по шаблонам на <b>Claude Code</b>: оркестрация ИИ, промпт-инжиниринг, автосборка готовых файлов, контроль качества текста.</li>
           <li>Стек: <b>Python, PowerShell, Git</b>, pandoc, автоматизация Word и Excel через COM, патчинг DOCX-XML.</li>
@@ -370,33 +377,12 @@
       </div>
 
       <div class="job reveal d1">
-        <div class="jh"><div class="jt">Менеджер оптовых продаж · <span class="co">Свердловская снабжающая компания</span></div><div class="jd">мар 2025 – июл 2025</div></div>
+        <div class="jh"><div class="jt">Ранее – продажи и розница</div><div class="jd">окт 2022 – июл 2025</div></div>
         <ul>
-          <li>Развитие продаж интернет-магазина с нуля.</li>
-        </ul>
-      </div>
-
-      <div class="job reveal d1">
-        <div class="jh"><div class="jt">Специалист по развитию бизнеса (B2B) · <span class="co">Т-Банк</span></div><div class="jd">сен 2024 – фев 2025</div></div>
-        <ul>
-          <li>Прошёл конкурсный отбор и обучение, по результатам вошёл в <b>топ-5%</b> группы.</li>
-          <li>B2B-продажи кредитных продуктов, работа с горячей базой.</li>
-        </ul>
-      </div>
-
-      <div class="job reveal d1">
-        <div class="jh"><div class="jt">Менеджер по оптовым продажам · <span class="co">Сима-ленд</span></div><div class="jd">окт 2023 – сен 2024</div></div>
-        <ul>
-          <li>Вырос со специалиста до менеджера <b>за 3 месяца</b>.</li>
-          <li>Через полгода после старта отправили в командировку в Крым за новыми клиентами. Подписал договор с <b>ТЭС – крупной сетью автозаправок Крыма</b>, договор вышел на многомиллионные закупки.</li>
-          <li>Увеличил продажи на закреплённой территории. Excel, 1С, курсы по техникам продаж и переговоров (ТАДИ, DISC).</li>
-        </ul>
-      </div>
-
-      <div class="job reveal d1">
-        <div class="jh"><div class="jt">Старший продавец · <span class="co">М.Видео-Эльдорадо</span></div><div class="jd">окт 2022 – окт 2023</div></div>
-        <ul>
-          <li>Руководил группой консультантов, частично выполнял обязанности менеджера: открытие и закрытие магазина, кассы, инкассация. Грамота за инициативу.</li>
+          <li><b>Свердловская снабжающая компания</b>, менеджер оптовых продаж (мар–июл 2025): развитие продаж интернет-магазина с нуля.</li>
+          <li><b>Т-Банк</b>, специалист по развитию бизнеса B2B (сен 2024 – фев 2025): прошёл конкурсный отбор и обучение, вошёл в <b>топ-5%</b> группы.</li>
+          <li><b>Сима-ленд</b>, менеджер по оптовым продажам (окт 2023 – сен 2024): вырос со специалиста до менеджера <b>за 3 месяца</b>, через полгода – командировка в Крым, подписал договор с <b>ТЭС, крупной сетью автозаправок Крыма</b>, вышедший на многомиллионные закупки. Excel, 1С.</li>
+          <li><b>М.Видео-Эльдорадо</b>, старший продавец (окт 2022 – окт 2023): руководил группой консультантов, открытие и закрытие магазина, кассы, инкассация. Грамота за инициативу.</li>
         </ul>
       </div>
 
@@ -426,14 +412,14 @@
       </div>
 
       <div class="card skillcard reveal d2">
-        <h3><span class="ic">📐</span><span class="gold">Аналитика</span></h3>
+        <h3><span class="ic">🖥</span><span class="gold">Фронтенд</span></h3>
         <div class="chips">
-          <span class="chip">Сбор требований от клиента</span><span class="chip">Критерии приёмки</span>
-          <span class="chip">Дано / Когда / Тогда</span><span class="chip">BPMN</span>
-          <span class="chip">UML (use case, sequence)</span><span class="chip">Юнит-экономика</span>
-          <span class="chip">Проверка допущений</span>
+          <span class="chip">HTML</span><span class="chip">CSS (flexbox, grid)</span>
+          <span class="chip">Адаптив</span><span class="chip">Тёмная тема</span>
+          <span class="chip">JavaScript без фреймворков</span><span class="chip">DOM / события</span>
+          <span class="chip">canvas</span><span class="chip">localStorage</span>
         </div>
-        <p class="note">Дальше по плану: API и интеграции, архитектура систем, документация и ТЗ.</p>
+        <p class="note">Дальше по плану: асинхронность и работа с API, модули, потом Node.js и React.</p>
       </div>
 
       <div class="card skillcard reveal d1">
@@ -443,15 +429,15 @@
           <span class="chip">Автоматизация процессов</span><span class="chip">Генерация документов</span>
           <span class="chip">Telegram Mini Apps</span>
         </div>
-        <p class="note">Код пишу в связке с Claude Code – это мой основной рабочий инструмент. Разбираю и правлю то, что получается, читаю чужой код. Классическим разработчиком себя не называю.</p>
+        <p class="note">Код пишу в связке с Claude Code и говорю об этом прямо: ставлю задачу, читаю и правлю то, что получилось, отлаживаю сам. Проверяю руками в браузере и на телефоне.</p>
       </div>
 
       <div class="card skillcard reveal d2">
-        <h3><span class="ic">💻</span><span class="gold">Технологии и остальное</span></h3>
+        <h3><span class="ic">💻</span><span class="gold">Скрипты и остальное</span></h3>
         <div class="chips">
-          <span class="chip">Python (простые скрипты)</span><span class="chip">Git / GitHub Pages</span>
-          <span class="chip">PowerShell</span><span class="chip">pandoc</span>
-          <span class="chip">HTML / CSS / JS</span><span class="chip">Excel / 1С</span>
+          <span class="chip">Python (sqlite3, pandas)</span><span class="chip">Google Apps Script</span>
+          <span class="chip">Git / GitHub Pages</span><span class="chip">PowerShell</span>
+          <span class="chip">pandoc</span><span class="chip">Excel / 1С</span>
           <span class="chip">Английский B1</span>
         </div>
         <p class="note">Из банка: клиентский опыт розницы изнутри, продукты (вклады, кредиты, ПДС, НСЖ, инвестиции), умею объяснить сложное простыми словами.</p>
@@ -465,11 +451,11 @@
 <!-- 6. CTA -->
 <section class="full" id="cta" data-dot="Связь" style="background:rgba(255,255,255,.022)">
   <div class="glow red" style="width:520px;height:520px;top:30%;left:50%;transform:translateX(-50%)"></div>
-  <div class="watermark" style="bottom:-120px;left:-40px">А</div>
+  <div class="watermark" style="bottom:-120px;left:-40px">ДВ</div>
   <div class="wrap" style="text-align:center">
     <div class="kicker reveal">Давайте поговорим</div>
-    <h2 class="reveal d1">Готов разбираться<br>в <span class="grad">задачах Digital</span></h2>
-    <p class="lead reveal d2" style="margin:0 auto">Знаю продукты и боли клиентов изнутри, умею описать задачу и довести её до работающего результата. Готов показать любой из проектов вживую.</p>
+    <h2 class="reveal d1">Готов писать код<br>в <span class="grad">вашей команде</span></h2>
+    <p class="lead reveal d2" style="margin:0 auto">Ищу первую работу в разработке: junior, фулстек. Готов к тестовому заданию и к стажировке, разберу вживую любой проект отсюда – от вёрстки до деплоя.</p>
     <div class="btnrow reveal d3" style="justify-content:center">
       <a class="btn" href="tel:+79221167038">📞 +7 (922) 116-70-38</a>
       <a class="btn ghost" href="https://t.me/dmtrvrnv" target="_blank" rel="noopener">Telegram @dmtrvrnv</a>
@@ -480,8 +466,8 @@
 
 <footer>
   <div class="wrap">
-    <span class="alfa"><span class="alfamark"><svg role="img" aria-label="Альфа"><use href="#alogo"/></svg></span><span class="wm">Воронов Дмитрий</span></span>
-    <div class="fnote">Резюме оформлено в фирменной стилистике Альфа-Банка. Цель – переход в системный анализ. Данные на июль 2026.</div>
+    <span class="alfa"><span class="alfamark mono">ДВ</span><span class="wm">Воронов Дмитрий</span></span>
+    <div class="fnote">Цель – работа в разработке, junior-фулстек. Данные на сентябрь 2026.</div>
   </div>
 </footer>
 

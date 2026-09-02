@@ -1,4 +1,4 @@
-# Резюме · Воронов Дмитрий · Системный аналитик
+# Резюме · Воронов Дмитрий · Фулстек-разработчик
 
 Онлайн-резюме. Две версии одного и того же содержания:
 
@@ -10,16 +10,16 @@
 ## Что внутри
 
 - `index.html` — анимированная версия: загрузчик, прогресс-бар, счётчики, таймлайн опыта, карточки проектов.
-- `print.html` — версия для печати в фирменном стиле Альфа-Банка.
+- `print.html` — версия для печати, помещается в 3 страницы А4.
 - `photo.jpg`, `i.webp`, `fonts.css`, `fonts/` — ассеты (шрифт Unbounded, локальный).
 
 Обе страницы самодостаточны: без фреймворков и внешних запросов, чистый HTML + CSS + немного JS.
 
 ## Проекты, на которые ссылается резюме
 
-- [Путь в системные аналитики](https://dmtrvrnv.github.io/systems-analyst-handbook/) — открытый конспект профессии
+- [Сайт-конспект](https://dmtrvrnv.github.io/systems-analyst-handbook/) — шесть модулей, HTML/CSS + Mermaid
 - [Калькулятор премии](https://dmtrvrnv.github.io/alfa-premia/) · [PRO-версия](https://dmtrvrnv.github.io/alfa-premia-pro/)
-- [Анализ для Digital](https://dmtrvrnv.github.io/alfa-digital/) — презентация и калькулятор вкладов
+- [Калькулятор вклада с инфляцией](https://dmtrvrnv.github.io/alfa-digital/finansovaya-obuchalka.html)
 - [Кредит и инфляция](https://dmtrvrnv.github.io/alfa-credit-inflation/)
 - [Telegram Mini Apps](https://dmtrvrnv.github.io/mini-apps/)
 - [kwork-poster](https://github.com/dmtrvrnv/kwork-poster) — автоматизация публикации
@@ -31,4 +31,4 @@
 
 ---
 
-_Учебный проект. Оформлено в фирменной стилистике Альфа-Банка, официальным материалом банка не является._
+_Личное резюме. Логотипов и фирменного стиля работодателей не содержит._
